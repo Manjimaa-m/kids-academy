@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="booking-section">
+    <div class="container">
+
+        <div class="booking-card confirmation">
+            <h1>✅ Booking Confirmed</h1>
+
+            <p>Your class has been booked successfully.</p>
+
+            <div class="confirm-details">
+                <p><strong>Course:</strong> {{ booking.course.title }}</p>
+                <p><strong>Student:</strong> {{ booking.student.name }}</p>
+                <p><strong>Mode:</strong> {{ booking.mode }}</p>
+                <p><strong>Date:</strong> {{ booking.date }}</p>
+                <p><strong>Time:</strong> {{ booking.time }}</p>
+                <p><strong>Status:</strong> {{ booking.status }}</p>
+            </div>
+
+            <a href="{% url 'parent_dashboard' %}" class="btn-primary">
+                Go to Dashboard
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us | Kids Learning Academy{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+
+        <!-- Academy Story -->
+        <div class="about-header">
+            <br><h1>About Our Academy</h1>
+            <p class="intro">
+            Kids Learning Academy is committed to nurturing young minds through
+            joyful learning, creativity, and value-based education.
+            </p>
+        </div>
+
+        <!-- Vision & Mission -->
+        <div class="vision-mission">
+            <div class="vm-card">
+                <h3>🌟 Our Vision</h3>
+                <p>
+                    To inspire children to become confident, curious, and
+                    compassionate learners.
+                </p>
+            </div>
+            <div class="vm-card">
+                <h3>🎯 Our Mission</h3>
+                <p>
+                    To provide quality education using innovative teaching
+                    methods in a safe environment.
+                </p>
+            </div>
+        </div><br><br>
+
+        <!-- Team -->
+        <h2>Meet Our Team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-img">
+                    <img src="{% static 'images/young-children-playing-together-home.jpg' %}" alt="Founder">
+                </div>
+                <div class="team-info">
+                    <h4>Ms. Anjali</h4>
+                    <p>Founder & Principal</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img">
+                    <img src="{% static 'images/woman-reading-stories-children.jpg' %}" alt="Teacher">
+                </div>
+                <div class="team-info">
+                    <h4>Mr. Rahul</h4>
+                    <p>Senior Educator</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements -->
+        <h2>Achievements & Certificates</h2>
+        <ul class="achievement-list">
+            <li>🏆 Best Kids Learning Academy – 2023</li>
+            <li>🎓 1000+ Happy Students</li>
+            <li>📚 Government Recognized Program</li>
+        </ul>
+
+        <div class="certificate-grid">
+            <img src="{% static 'images/sad-little-boy-with-his-drawing.jpg' %}" alt="Certificate">
+            <img src="{% static 'images/sad-little-boy-with-his-drawing.jpg' %}" alt="Certificate">
+        </div><br><br>
+
+        <!-- Gallery -->
+        <h2>Gallery of Past Events</h2>
+        <div class="gallery-grid">
+            <img src="{% static 'images/group-kids-working-painting-landscape-art-class-school.jpg' %}" alt="Event">
+            <img src="{% static 'images/children-sitting-table-classroom.jpg' %}" alt="Event">
+            <img src="{% static 'images/young-indian-boy-watching-television.jpg' %}" alt="Event">
+        </div>
+
+    </div>
+</section>
+{% endblock %}

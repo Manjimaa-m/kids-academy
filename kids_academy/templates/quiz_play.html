@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<br><br><br><br><section class="quiz-play-section">
+    <div class="container quiz-center">
+
+        <div class="quiz-play-card">
+            <h2 class="quiz-title">
+                📝 {{ quiz_type|title }} Quiz
+            </h2><br>
+
+            {% if error %}
+                <p class="error-text">{{ error }}</p>
+            {% else %}
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="quiz-question-block">
+                            <p class="quiz-question">
+                                {{ forloop.counter }}. {{ field.label }}
+                            </p>
+
+                            <div class="quiz-options">
+                                {% for radio in field %}
+                                    <label class="quiz-option">
+                                        {{ radio.tag }}
+                                        <span>{{ radio.choice_label }}</span>
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </div><br>
+                    {% endfor %}
+
+                    <button type="submit" class="btn-primary full-width">
+                        ✅ Submit Quiz
+                    </button>
+                </form><br>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Child Profile{% endblock %}
+
+{% block content %}
+<br><br><br><br><div class="container">
+
+    <h2>👶 {{ student.name }}</h2>
+    <p><strong>Age:</strong> {{ student.age }}</p>
+
+    <hr>
+
+    <h3>📚 Enrolled Courses</h3>
+
+    {% for booking in bookings %}
+        <div class="card">
+            <p><strong>Course:</strong> {{ booking.course.title }}</p>
+            <p><strong>Status:</strong> {{ booking.status }}</p>
+        </div>
+    {% empty %}
+        <p>No enrolled courses found.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h3>🎮 Quiz History</h3>
+
+    {% for quiz in quizzes %}
+        <div class="card">
+            <p><strong>Quiz:</strong> {{ quiz.quiz_type|title }}</p>
+            <p><strong>Score:</strong> {{ quiz.score }}%</p>
+        </div>
+    {% empty %}
+        <p>No quiz records found.</p>
+    {% endfor %}
+
+    <br>
+    <a href="{% url 'parent_dashboard' %}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <form method="post" action="{% url 'clear_quiz_history' student.id %}">
+        {% csrf_token %}
+        <button class="btn-danger">
+            🗑 Clear Quiz History
+        </button>
+    </form>
+
+</div>
+{% endblock %}

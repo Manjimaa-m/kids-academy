@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="booking-section">
+<br><br><div class="container">
+
+<div class="booking-card">
+<h1>📘 Book a Class</h1><br>
+
+<form method="post">
+{% csrf_token %}
+
+<label>👨‍👩‍👧 Select Student</label>
+<select name="student" required>
+    <option value="">-- Select Student --</option>
+    {% for student in students %}
+        <option value="{{ student.id }}">{{ student.name }}</option>
+    {% endfor %}
+</select>
+
+<!-- Course -->
+{% if selected_course %}
+    <!-- Course is pre-selected -->
+    <label>📚 Selected Course</label>
+    <input type="text" value="{{ selected_course.title }}" disabled>
+
+    <!-- Hidden input to send course id -->
+    <input type="hidden" name="course" value="{{ selected_course.id }}">
+{% else %}
+    <!-- Manual course selection -->
+    <label>📚 Select Course</label>
+    <select name="course" required>
+        <option value="">-- Select Course --</option>
+        {% for course in courses %}
+            <option value="{{ course.id }}">{{ course.title }}</option>
+        {% endfor %}
+    </select>
+{% endif %}
+
+<label>🌐 Mode</label>
+<select name="mode" required>
+    <option value="">-- Select Mode --</option>
+    <option value="Online">Online</option>
+    <option value="Offline">Offline</option>
+</select>
+
+<label>📅 Date</label>
+<input type="date" name="date" required>
+
+<label>⏰ Time</label>
+<input type="time" name="time" required>
+
+<button type="submit" class="btn-primary">
+Confirm Booking
+</button>
+
+</form>
+</div>
+
+</div>
+</section>
+
+{% endblock %}

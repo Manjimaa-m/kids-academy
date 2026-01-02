@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="quiz-section">
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="page-header">
+            <br><h1>🎮 Choose a Fun Quiz</h1>
+            <p>Play, learn & test your skills!</p>
+        </div>
+
+        <!-- Quiz Cards -->
+        <div class="quiz-grid">
+
+            <a href="{% url 'quiz_play' 'dance' %}" class="quiz-card">
+                <div class="quiz-icon">💃</div>
+                <h3>Dance Quiz</h3>
+                <ul>
+                    <li>❓ Questions: 10</li>
+                    <li>⭐ Max Score: 100</li>
+                    <li>🎯 Level: Easy</li>
+                </ul>
+                <span class="play-btn">Play Now ▶</span>
+            </a>
+
+            <a href="{% url 'quiz_play' 'music' %}" class="quiz-card">
+                <div class="quiz-icon">🎵</div>
+                <h3>Music Quiz</h3>
+                <ul>
+                    <li>❓ Questions: 10</li>
+                    <li>⭐ Max Score: 100</li>
+                    <li>🎯 Level: Easy</li>
+                </ul>
+                <span class="play-btn">Play Now ▶</span>
+            </a>
+
+            <a href="{% url 'quiz_play' 'coding' %}" class="quiz-card">
+                <div class="quiz-icon">💻</div>
+                <h3>Coding Quiz</h3>
+                <ul>
+                    <li>❓ Questions: 10</li>
+                    <li>⭐ Max Score: 100</li>
+                    <li>🎯 Level: Medium</li>
+                </ul>
+                <span class="play-btn">Play Now ▶</span>
+            </a>
+
+            <a href="{% url 'quiz_play' 'craft' %}" class="quiz-card">
+                <div class="quiz-icon">🎨</div>
+                <h3>Craft Quiz</h3>
+                <ul>
+                    <li>❓ Questions: 10</li>
+                    <li>⭐ Max Score: 100</li>
+                    <li>🎯 Level: Easy</li>
+                </ul>
+                <span class="play-btn">Play Now ▶</span>
+            </a>
+
+            <a href="{% url 'quiz_play' 'drawing' %}" class="quiz-card">
+                <div class="quiz-icon">✏️</div>
+                <h3>Drawing Quiz</h3>
+                <ul>
+                    <li>❓ Questions: 10</li>
+                    <li>⭐ Max Score: 100</li>
+                    <li>🎯 Level: Easy</li>
+                </ul>
+                <span class="play-btn">Play Now ▶</span>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

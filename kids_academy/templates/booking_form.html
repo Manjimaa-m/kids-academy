@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Add Booking{% endblock %}
+
+{% block content %}
+<br><br><br><br><div class="page-center">
+
+    <div class="card-container">
+        <h2 class="card-title">📘 Add Booking</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="btn-primary full-width">
+                ✅ Add Booking
+            </button>
+        </form>
+
+        <a href="{% url 'parent_dashboard' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div><br>
+{% endblock %}

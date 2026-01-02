@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<br><br><br><br><br><div class="container">
+    <br><br><div class="quiz-result-card">
+
+        <h1>🎉 Quiz Completed!</h1>
+
+        {% if result %}
+            <p><strong>Quiz:</strong> {{ result.quiz_type|title }}</p>
+
+            <p>✅ Correct Answers: <strong>{{ correct_count }}</strong></p>
+            <p>❌ Wrong Answers: <strong>{{ wrong_count }}</strong></p>
+            <p>📊 Total Questions: <strong>{{ total_questions }}</strong></p>
+
+            <p class="result-score">
+                🏆 Final Score:
+                <span>{{ result.score }} / {{ max_score }}</span>
+            </p>
+        {% else %}
+            <p>No result found.</p>
+        {% endif %}
+
+        <a href="{% url 'quiz_page' %}" class="btn-primary">
+            Play Another Quiz
+        </a>
+
+    </div>
+</div><br><br><br><br>
+{% endblock %}
+

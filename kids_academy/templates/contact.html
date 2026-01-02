@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us | Kids Academy{% endblock %}
+
+{% block content %}
+<br><br><br><br><section class="page-center">
+
+    <div class="card-container">
+
+        <h2 class="card-title">📞 Contact Us</h2>
+        <p style="color:#666; margin-bottom:20px;">
+            We’d love to hear from you! Reach us anytime or send a message below.
+        </p>
+
+        <!-- Contact Info -->
+        <div style="margin-bottom:25px; text-align:left;">
+            <p><strong>📧 Email:</strong> kidsacademy@gmail.com</p>
+            <p><strong>📞 Phone:</strong> +91 98765 43210</p>
+            <p><strong>📍 Location:</strong> Kochi, Kerala, India</p>
+        </div>
+
+        <hr style="margin:20px 0;">
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="msg {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Contact Form -->
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>👤 Full Name</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>📧 Email Address</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>📱 Phone Number</label>
+                <input type="text" name="phone">
+            </div>
+
+            <div class="form-group">
+                <label>💬 Message</label>
+                <textarea name="message" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary full-width">
+                Send Message
+            </button>
+        </form>
+
+        <a href="{% url 'home' %}" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</section><br>
+{% endblock %}

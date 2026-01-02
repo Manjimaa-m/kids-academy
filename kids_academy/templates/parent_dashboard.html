@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Parent Dashboard{% endblock %}
+
+{% block content %}
+<br><br><br><br><div class="dashboard-container">
+
+    <h1 style="text-align: center;">👨‍👩‍👧 Parent Dashboard</h1><br>
+
+    <!-- PARENT INFO -->
+    <div class="card">
+        <h3>👤 Parent Profile</h3>
+        <p><strong>Username:</strong> {{ parent.user.username }}</p>
+        <p><strong>Email:</strong> {{ parent.user.email }}</p>
+        <a href="{% url 'edit_parent_profile' %}" class="btn-secondary">
+            ✏️ Edit Profile
+        </a>
+    </div>
+
+    <!-- CHILDREN -->
+    <div class="card">
+        <h3>👧 Children</h3>
+        {% for student in students %}
+            <p>
+                <strong>{{ student.name }}</strong> (Age {{ student.age }})
+                <a href="{% url 'child_profile' student.id %}">
+                    View Profile
+                </a><br>
+                
+                <a href="{% url 'student_list' %}" class="btn">
+                    Manage Students
+                </a>
+
+            </p>
+        {% empty %}
+            <p>No children added yet.</p>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'add_booking' %}" class="btn" style="margin-left: 45%;">
+        ➕ Book a Class
+    </a>
+
+    <hr>
+
+    <h3 style="text-align: center;">📅 My Bookings</h3><br>
+
+    {% for booking in bookings %}
+        <div class="card booking-card">
+            <p><strong>Student:</strong> {{ booking.student.name }}</p>
+            <p><strong>Course:</strong> {{ booking.course.title }}</p>
+            <p><strong>Status:</strong> {{ booking.status }}</p>
+
+            <!-- DELETE BOOKING BUTTON -->
+            <form method="post" action="{% url 'delete_booking' booking.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-danger">
+                    🗑 Delete Booking
+                </button>
+            </form>
+        </div>
+    {% empty %}
+        <p style="text-align: center;">No bookings yet.</p>
+    {% endfor %}
+    </div>
+
+    <!-- QUIZ RESULTS -->
+    <div class="card">
+        <h3>🎮 Recent Quiz Results</h3>
+        {% for quiz in quiz_results %}
+            <p>
+                {{ quiz.quiz_type|title }} – {{ quiz.score }}%
+            </p>
+        {% empty %}
+            <p>No quizzes attempted.</p>
+        {% endfor %}
+    </div>
+    <div>
+        <a href="{% url 'notifications' %}" class="btn" style="margin-left: 44%;">
+            🔔 View Notifications
+        </a>
+    </div><br>
+
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<br><br><br><div class="page-center">
+    <div class="card-container">
+
+        <h2>🔔 Notifications</h2>
+
+        {% if notifications %}
+            <ul class="notification-list">
+                {% for note in notifications %}
+                    <li class="{% if not note.is_read %}unread{% endif %}">
+                        <p>{{ note.message }}</p>
+                        <small>{{ note.created_at|date:"d M Y, h:i A" }}</small>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No notifications available.</p>
+        {% endif %}
+
+        <a href="{% url 'parent_dashboard' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</div><br><br>
+{% endblock %}

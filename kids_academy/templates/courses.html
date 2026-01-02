@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Courses | Kids Academy{% endblock %}
+
+{% block content %}
+<section class="courses-section">
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <br><h1>Our Activities & Courses</h1>
+            <p>Fun, creative & skill-based learning for every child</p>
+        </div>
+
+        <!-- Filters (UI only for now) -->
+        <div class="filters">
+            <select>
+                <option>Category</option>
+                <option>Craft</option>
+                <option>Dance</option>
+                <option>Drawing</option>
+                <option>Coding</option>
+            </select>
+
+            <select>
+                <option>Mode</option>
+                <option>Online</option>
+                <option>Offline</option>
+                <option>Hybrid</option>
+            </select>
+
+            <select>
+                <option>Age Group</option>
+                <option>3–5 Years</option>
+                <option>6–8 Years</option>
+                <option>9–12 Years</option>
+            </select>
+
+            <select>
+                <option>Difficulty</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+        </div>
+
+        <!-- Courses Grid -->
+        <div class="courses-grid">
+
+            <!-- Craft -->
+            <div class="course-card">
+                <img src="{% static 'images/group-kids-working-painting-landscape-art-class-school.jpg' %}">
+                <div class="course-info">
+                    <h3>Creative Craft</h3>
+                    <p>Hands-on craft activities that boost imagination.</p>
+                    <ul>
+                        <li>⏱ 6 Weeks</li>
+                        <li>👶 Age: 4–7</li>
+                        <li>📘 Beginner</li>
+                    </ul>
+                    <a href="{% url 'course_detail' 1 %}" class="btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Dance -->
+            <div class="course-card">
+                <img src="{% static 'images/siblings-playing-with-brain-teaser-toys.jpg' %}">
+                <div class="course-info">
+                    <h3>Kids Dance</h3>
+                    <p>Fun dance routines to improve coordination.</p>
+                    <ul>
+                        <li>⏱ 8 Weeks</li>
+                        <li>👶 Age: 5–10</li>
+                        <li>📘 Beginner</li>
+                    </ul>
+                    <a href="{% url 'course_detail' 2 %}" class="btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Drawing -->
+            <div class="course-card">
+                <img src="{% static 'images/profile-beautiful-hispanic-elementary-girl-with-focused-expression-doing-painting-with-paintbrush-her-art-class-kids.jpg' %}">
+                <div class="course-info">
+                    <h3>Drawing & Coloring</h3>
+                    <p>Learn shapes, colors & creative expression.</p>
+                    <ul>
+                        <li>⏱ 6 Weeks</li>
+                        <li>👶 Age: 4–8</li>
+                        <li>📘 Beginner</li>
+                    </ul>
+                    <a href="{% url 'course_detail' 3 %}" class="btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Coding -->
+            <div class="course-card">
+                <img src="{% static 'images/young-indian-boy-watching-television.jpg' %}">
+                <div class="course-info">
+                    <h3>Kids Coding</h3>
+                    <p>Introduction to logic & problem-solving.</p>
+                    <ul>
+                        <li>⏱ 10 Weeks</li>
+                        <li>👶 Age: 8–12</li>
+                        <li>📘 Intermediate</li>
+                    </ul>
+                    <a href="{% url 'course_detail' 4 %}" class="btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Art & Painting -->
+            <div class="course-card">
+                <img src="{% static 'images/little-girl-pot-painting-home.jpg' %}">
+                <div class="course-info">
+                    <h3>Art & Painting</h3>
+                    <p>Explore creativity using colors & brushes.</p>
+                    <ul>
+                        <li>⏱ 6 Weeks</li>
+                        <li>👶 Age: 6–10</li>
+                        <li>📘 Beginner</li>
+                    </ul>
+                    <a href="{% url 'course_detail' 5 %}" class="btn">View Details</a>
+                </div>
+            </div>
+
+            <!-- Music -->
+            <div class="course-card">
+                <img src="{% static 'images/virtual-classroom-study-space.jpg' %}">
+                <div class="course-info">
+                    <h3>Music & Rhythm</h3>
+                    <p>Develop rhythm and musical understanding.</p>
+                    <ul>
+                        <li>⏱ 8 Weeks</li>
+                        <li>👶 Age: 5–9</li>
+                        <li>📘 Beginner</li>
+                    </ul>
+                    <a href="{% url 'course_detail' 6 %}" class="btn">View Details</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
+

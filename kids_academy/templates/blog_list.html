@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Blogs | Kids Academy{% endblock %}
+
+{% block content %}
+<br><br><br><div class="dashboard">
+
+    <h1>📝 Kids Academy Blog</h1>
+
+    {% for blog in blogs %}
+        <div class="card">
+            <h2>{{ blog.title }}</h2>
+            <p>{{ blog.short_description|truncatewords:25 }}</p>
+
+            <small>
+                ✍ {{ blog.author }} |
+                📅 {{ blog.created_at|date:"d M Y" }}
+            </small>
+
+            <br><br>
+            <a href="{% url 'blog_detail' blog.slug %}" class="btn">
+                Read More →
+            </a>
+        </div>
+    {% empty %}
+        <p>No blog posts available.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}

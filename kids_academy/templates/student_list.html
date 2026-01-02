@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}My Students{% endblock %}
+
+{% block content %}
+<br><br><br><div class="dashboard">
+
+    <h1>👨‍👩‍👧 My Students</h1>
+
+    <div class="card">
+        <a href="{% url 'add_student' %}" class="btn-primary">
+            ➕ Add New Student
+        </a>
+    </div>
+
+    {% if students %}
+        {% for student in students %}
+            <div class="card">
+                <h3>👶 {{ student.name }}</h3>
+                <p>Age: {{ student.age }}</p>
+
+                <a href="{% url 'edit_student' student.id %}" class="btn">
+                    ✏️ Edit
+                </a>
+
+                <form method="post"
+                      action="{% url 'delete_student' student.id %}"
+                      style="display:inline;">
+                    {% csrf_token %}
+                    <br><button type="submit" class="btn-danger">
+                        🗑 Delete
+                    </button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No students added yet.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<br><br><br><br><br><br><div class="container">
+
+    <h2 style="text-align: center;">📅 My Bookings</h2><br>
+
+    {% for booking in bookings %}
+        <div class="card">
+            <p><strong>Student:</strong> {{ booking.student.name }}</p>
+            <p><strong>Course:</strong> {{ booking.course.title }}</p>
+            <p><strong>Status:</strong> {{ booking.status }}</p>
+
+            <form method="post" action="{% url 'delete_booking' booking.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-danger">
+                    🗑 Delete Booking
+                </button>
+            </form>
+        </div>
+    {% empty %}
+        <p style="text-align: center;">No bookings found.</p>
+    {% endfor %}
+
+</div><br><br><br><br>
+{% endblock %}

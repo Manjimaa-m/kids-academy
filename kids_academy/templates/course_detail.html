@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Course Details | Kids Academy{% endblock %}
+
+{% block content %}
+<section class="course-detail-section">
+    <div class="container">
+
+        <!-- Course Header -->
+        <div class="course-detail-header">
+            <br><h1>{{ course.title }}</h1>
+            <p>{{ course.short_description }}</p>
+        </div>
+
+        <!-- Course Detail Card -->
+        <div class="course-detail-card">
+
+            <!-- Left Content -->
+            <div class="course-detail-left">
+
+                <div class="detail-block">
+                    <h3>📘 Course Syllabus</h3>
+                    <p>{{ course.syllabus|linebreaks }}</p>
+                </div>
+
+                <div class="detail-block">
+                    <h3>⏱ Course Information</h3>
+                    <ul>
+                        <li><strong>Duration:</strong> {{ course.duration }}</li>
+                        <li><strong>Age Group:</strong> {{ course.age_group }}</li>
+                        <li><strong>Mode:</strong> {{ course.mode }}</li>
+                        <li><strong>Category:</strong> {{ course.category }}</li>
+                    </ul>
+                </div>
+
+                {% if course.materials %}
+                <div class="detail-block">
+                    <h3>🎨 Required Materials</h3>
+                    <p>{{ course.materials|linebreaks }}</p>
+                </div>
+                {% endif %}
+
+                <div class="detail-block">
+                    <h3>👩‍🏫 Instructor</h3>
+                    <p>{{ course.instructor.name }}</p>
+                </div>
+
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="course-detail-right">
+                <div class="enroll-box">
+                    <p>Ready to join this course?</p>
+                    <a href="{% url 'book_class' %}?course_id={{ course.id }}" class="enroll-btn">Enroll / Book a Slot</a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

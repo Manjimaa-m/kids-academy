@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{{ blog.title }} | Blog{% endblock %}
+
+{% block content %}
+<br><br><br><div class="page-center">
+
+    <div class="card-container large-card">
+
+        <h1>{{ blog.title }}</h1>
+
+        <p style="color:#777;">
+            ✍ {{ blog.author }} |
+            📅 {{ blog.created_at|date:"d M Y" }}
+        </p>
+
+        <hr>
+
+        {% if blog.image %}
+            <img src="{{ blog.image.url }}" style="width:100%; border-radius:12px;">
+            <br><br>
+        {% endif %}
+
+        <p style="line-height:1.7;">
+            {{ blog.content|linebreaks }}
+        </p>
+
+        <a href="{% url 'blog_list' %}" class="back-link">
+            ← Back to Blogs
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}
